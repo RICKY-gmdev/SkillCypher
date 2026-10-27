@@ -15,19 +15,28 @@ export class Register {
   email = '';
   password = '';
   confirmPassword = '';
-  role: 'Applicant' | 'Recruiter' = 'Applicant'
+
+  role: 'Applicant' | 'Recruiter' = 'Applicant';
+
   showPassword = false;
   errorMessage = '';
   loading = false;
 
-  constructor(private auth: Auth, private router: Router) { }
+  constructor(
+    private auth: Auth,
+    private router: Router
+  ) {}
 
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
 
   get passwordMismatch(): boolean {
-    return this.password !== '' && this.confirmPassword !== '' && this.password !== this.confirmPassword;
+    return (
+      this.password !== '' &&
+      this.confirmPassword !== '' &&
+      this.password !== this.confirmPassword
+    );
   }
 
   onRegister(): void {
@@ -49,17 +58,36 @@ export class Register {
     }
 
     this.loading = true;
-    this.auth.register(this.name, this.email, this.password, this.role).subscribe({
+
+    this.auth.register(
+      this.name,
+      this.email,
+      this.password,
+      this.role
+    ).subscribe({
       next: (res) => {
         this.loading = false;
+
+        const registeredRole = res?.role ?? this.role;
+
         this.auth.saveToken(res.token);
-        this.router.navigate(['/onboarding']);
-      },
-      error: (err) => {
-        this.loading = false;
-        this.errorMessage = err?.error?.error || err?.message || 'Registration failed'
+        this.auth.SaveRole(registeredRole);
+
+        if (registeredRole === 'Recruiter') {
+          void this.router.navigate(['/company-setup']);
+        } else {
+          void this.router.navigate(['/onboarding']);
+        }
       },
 
+      error: (err) => {
+        this.loading = false;
+        this.errorMessage =
+          err?.error?.error ??
+          err?.error?.message ??
+          err?.message ??
+          'Registration failed.';
+      },
     });
   }
 }

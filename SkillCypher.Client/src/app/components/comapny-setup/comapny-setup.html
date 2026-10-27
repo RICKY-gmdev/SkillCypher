@@ -1,0 +1,105 @@
+<main class="company-setup-page">
+  <section class="setup-shell">
+    <div class="setup-heading">
+      <span class="eyebrow">Recruiter setup · Step 1</span>
+      <h1>Tell us about your company.</h1>
+      <p>
+        Give candidates a clear picture of the organization behind
+        your opportunities.
+      </p>
+    </div>
+
+    <form
+      class="setup-card"
+      (ngSubmit)="createCompany()"
+      #setupForm="ngForm"
+    >
+      @if (errorMessage) {
+        <div class="error-message" role="alert" aria-live="assertive">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <div class="form-group">
+        <label for="companyName">Company name <span>*</span></label>
+        <input
+          id="companyName"
+          name="companyName"
+          type="text"
+          placeholder="e.g. Acme Technologies"
+          [(ngModel)]="company.companyName"
+          required
+          maxlength="150"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="industry">Industry <span>*</span></label>
+        <input
+          id="industry"
+          name="industry"
+          type="text"
+          placeholder="e.g. Software and Technology"
+          [(ngModel)]="company.industry"
+          required
+          maxlength="100"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="companyDescription">
+          Company description <span>*</span>
+        </label>
+        <textarea
+          id="companyDescription"
+          name="companyDescription"
+          placeholder="What does your company do?"
+          [(ngModel)]="company.companyDescription"
+          required
+          rows="4"
+          maxlength="2000"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Company address <span>*</span></label>
+        <input
+          id="address"
+          name="address"
+          type="text"
+          placeholder="City, state, country"
+          [(ngModel)]="company.address"
+          required
+          maxlength="300"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="website">Company website <small>Optional</small></label>
+        <input
+          id="website"
+          name="website"
+          type="url"
+          placeholder="https://example.com"
+          [(ngModel)]="company.website"
+        />
+      </div>
+
+      <button
+        class="primary-button"
+        type="submit"
+        [disabled]="loading || setupForm.invalid"
+      >
+        @if (loading) {
+          Creating company...
+        } @else {
+          Create company <span aria-hidden="true">→</span>
+        }
+      </button>
+
+      <p class="form-note">
+        You can manage your job listings from your recruiter dashboard.
+      </p>
+    </form>
+  </section>
+</main>

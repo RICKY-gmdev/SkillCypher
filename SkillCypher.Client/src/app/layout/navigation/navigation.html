@@ -1,0 +1,61 @@
+@if (!hideOnAuthPage){
+    <header class="site-header">
+        <div class="nav-shell">
+            <a
+                class="brand"
+                [routerLink] = "homeRoute"
+                aria-label="SkillCypher home"
+            >
+                <span class="brand-mark">SC</span>
+                ,<span class="brand-name">SkillCypher</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                @if (isLoggedIn)
+                {
+                    @if (isApplicant)
+                    {
+                        <a
+                        routerLink = "/dashboard"
+                        routerLinkActive = "active"
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        >
+                        Dashboard
+                    </a>
+                    <a routerLink="/jobs" routerLinkActive = "active">
+                        Find jobs
+                    </a>
+                    } @else if (isRecruiter)
+                    {
+                        <a 
+                            routerLink = "/recruiter-dashboard"
+                            routerLinkActive="active">
+                            Dashboard
+                        </a>
+                        <a routerLink="/jobs" routerLinksActive="active">
+                            Browse jobs
+                        </a>
+                    } @else {
+                        <a routerLink="/jobs" routerLinkActive="active">
+                            Browse jobs
+                        </a>
+                    }
+                    <button 
+                        type="button"
+                        class="nav-logout"
+                        (click)= "logout()"
+                    > Log Out </button>
+                } @else {
+                    <a routerLink = "/jobs" routerLinkActive = "active">
+                        Browse jobs
+                    </a>
+                    <a class="nav-login" routerLink="/login">
+                        Sign in
+                    </a>
+                    <a class="nav-register" routerLink="/register">
+                        Create Account
+                    </a>
+                }
+            </nav>
+        </div>
+    </header>
+}
