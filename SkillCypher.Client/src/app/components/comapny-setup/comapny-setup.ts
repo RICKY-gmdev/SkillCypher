@@ -66,8 +66,11 @@ export class ComapnySetup {
     this.loading = true;
 
     this.companyService.createCompany(request).subscribe({
-      next: () => {
+      next: (createdCompany: { companyId?: number }) => {
         this.loading = false;
+        if (createdCompany?.companyId) {
+          localStorage.setItem('companyId', String(createdCompany.companyId));
+        }
         this.cdr.detectChanges();
         void this.router.navigate(['/recruiter-dashboard']);
       },
