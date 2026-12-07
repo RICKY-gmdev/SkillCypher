@@ -7,6 +7,7 @@ import { Onboarding } from './components/onboarding/onboarding';
 import { Dashboard } from './components/dashboard/dashboard';
 import { RecruiterDashboard } from './components/recruiter-dashboard/recruiter-dashboard';
 import { ComapnySetup } from './components/comapny-setup/comapny-setup';
+import { CreateJob } from './components/create-job/create-job';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -18,4 +19,5 @@ export const routes: Routes = [
     { path: 'dashboard', component: Dashboard },
     { path: 'recruiter-dashboard', component: RecruiterDashboard},
     { path: 'company-setup', component: ComapnySetup},
+    { path: 'create-job', component: CreateJob},
 ];
