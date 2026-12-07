@@ -11,6 +11,20 @@ export interface Job {
   companyName: string;
 }
 
+export interface CreateJobRequest {
+  title: string;
+  description: string;
+  minSalary: number | null;
+  maxSalary: number | null;
+  companyId: number;
+  location: string;
+  requiredExperienceYears: number;
+  requirements: string;
+  jobType: string;
+  skillIds: number[];
+  certificateIds: number[];
+}
+
 export interface JobResponse {
   totalCount: number;
   jobs: Job[];
@@ -32,6 +46,22 @@ export class Jobs {
       .set('location', location);
 
     return this.http.get<JobResponse>(this.baseUrl, { params });
+  }
+
+  createJob(request: CreateJobRequest): Observable<unknown> {
+    return this.http.post(this.baseUrl, request);
+  }
+
+  getRecruiterJobs(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/recruiter`);
+  }
+
+  updateJob(id: number, request: CreateJobRequest): Observable<unknown> {
+    return this.http.put(`${this.baseUrl}/${id}`, request);
+  }
+
+  deleteJob(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 
   getJobById(id: number): Observable<any> {
