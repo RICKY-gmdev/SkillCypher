@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { isPlatformBrowser } from '@angular/common';
+import { Inject, PLATFORM_ID } from '@angular/core';
 import { Jobs } from '../../services/jobs';
 import { Skill, SkillsService } from '../../services/skills';
 
@@ -12,7 +14,7 @@ import { Skill, SkillsService } from '../../services/skills';
   styleUrl: './create-job.css',
 })
 export class CreateJob implements OnInit {
-  companyId = Number(localStorage.getItem('companyId') || 0);
+  companyId = 0;
   skills: Skill[] = [];
   selectedSkillIds = new Set<number>();
   loading = false;
@@ -24,9 +26,12 @@ export class CreateJob implements OnInit {
     requiredExperienceYears: 0, requirements: '', jobType: 'Full-time'
   };
 
-  constructor(private jobs: Jobs, private skillsService: SkillsService, private router: Router, private cdr: ChangeDetectorRef) {}
+  constructor(private jobs: Jobs, private skillsService: SkillsService, private router: Router, private cdr: ChangeDetectorRef, @Inject(PLATFORM_ID) private platformId: object) {}
 
   ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.companyId = Number(localStorage.getItem('companyId') || 0);
+    }
     this.loadingSkills = true;
     this.skillsService.getSkills().subscribe({
       next: skills => { this.skills = skills; this.loadingSkills = false; this.cdr.markForCheck(); },
