@@ -1,1 +1,91 @@
-<p>recruiter-dashboard works!</p>
+<main class="dashboard-page">
+  <div class="dashboard-shell">
+    <header class="dashboard-header">
+      <div>
+        <span class="eyebrow">RECRUITER WORKSPACE</span>
+        <h1>Welcome back, {{ dashboardData?.recruiterName || 'Recruiter' }}.</h1>
+        <p>Manage your opportunities and find candidates who fit your team's needs.</p>
+      </div>
+      <a class="primary-link" routerLink="/create-job">Post a job <span aria-hidden="true">↗</span></a>
+    </header>
+
+    @if (loading) {
+      <section class="state-panel" aria-live="polite">
+        <span class="loader-dot"></span>
+        <p>Loading your hiring overview...</p>
+      </section>
+    } @else if (error) {
+      <section class="state-panel error-panel" role="alert">
+        <h2>We couldn't load your dashboard.</h2>
+        <p>{{ error }}</p>
+        <button type="button" class="text-action" (click)="loadDashboard()">Try again</button>
+      </section>
+    } @else if (dashboardData; as data) {
+      <section class="stats-grid" aria-label="Hiring overview">
+        <article class="stat-card">
+          <span class="stat-label">Jobs posted</span>
+          <strong class="stat-value">{{ data.totalJobsPosted }}</strong>
+          <span class="stat-footnote">Your opportunities</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Applications received</span>
+          <strong class="stat-value">{{ data.totalApplicationsReceived }}</strong>
+          <span class="stat-footnote">Across all your jobs</span>
+        </article>
+      </section>
+
+      <section class="jobs-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR OPENINGS</span>
+            <h2>Job listings</h2>
+          </div>
+          <a class="text-action" routerLink="/create-job">Create opportunity <span aria-hidden="true">→</span></a>
+        </div>
+
+        @if (data.jobs.length === 0) {
+          <article class="empty-state">
+            <div class="empty-icon" aria-hidden="true">＋</div>
+            <h3>Your next great hire starts here.</h3>
+            <p>You haven't posted a job yet. Create your first opportunity to start receiving applications and candidate matches.</p>
+            <a class="primary-link" routerLink="/create-job">Create your first job <span aria-hidden="true">→</span></a>
+          </article>
+        } @else {
+          <div class="job-list">
+            @for (job of data.jobs; track job.jobId) {
+              <article class="job-card">
+                <div class="job-card-heading">
+                  <div>
+                    <span class="job-reference">JOB #{{ job.jobId }}</span>
+                    <h3>{{ job.title }}</h3>
+                  </div>
+                  <span class="applicant-count">{{ job.totalApplicants }} {{ job.totalApplicants === 1 ? 'applicant' : 'applicants' }}</span>
+                </div>
+
+                <div class="job-metrics">
+                  <div><span>Applicants</span><strong>{{ job.totalApplicants }}</strong></div>
+                  <div><span>Top match</span><strong class="match-score">{{ job.topMatchScore | number:'1.0-1' }}%</strong></div>
+                </div>
+
+                @if (job.applicants.length > 0) {
+                  <div class="candidate-list">
+                    <h4>Top candidate matches</h4>
+                    @for (applicant of job.applicants; track applicant.applicantId) {
+                      <div class="candidate-row">
+                        <span class="candidate-avatar" aria-hidden="true">{{ applicant.applicantName.charAt(0).toUpperCase() }}</span>
+                        <span class="candidate-name">{{ applicant.applicantName }}</span>
+                        <strong class="match-score">{{ applicant.matchScore | number:'1.0-1' }}%</strong>
+                      </div>
+                    }
+                  </div>
+                } @else {
+                  <p class="no-applicants">No applications yet. Candidate matches will appear here.</p>
+                }
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
+  </div>
+</main>

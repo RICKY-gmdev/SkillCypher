@@ -1,0 +1,76 @@
+<main class="create-job-page">
+  <div class="create-job-shell">
+    <a routerLink="/recruiter-dashboard" class="back-link">← Back to dashboard</a>
+    <header>
+      <span class="eyebrow">RECRUITER WORKSPACE · NEW OPPORTUNITY</span>
+      <h1>Build your next opportunity.</h1>
+      <p>Give candidates the details they need to understand the role and assess their fit.</p>
+    </header>
+
+    @if (error) { <div class="error-message" role="alert">{{ error }}</div> }
+    @if (!companyId) {
+      <section class="notice">
+        <h2>Company profile required</h2>
+        <p>Set up your company before publishing a job.</p>
+        <a routerLink="/company-setup">Complete company setup →</a>
+      </section>
+    } @else {
+      <form class="job-form" (ngSubmit)="submit()" #jobForm="ngForm">
+        <div class="field">
+          <label for="title">Job title *</label>
+          <input id="title" name="title" [(ngModel)]="job.title" required maxlength="150" placeholder="e.g. Backend .NET Developer">
+        </div>
+        <div class="field">
+          <label for="description">Job description *</label>
+          <textarea id="description" name="description" [(ngModel)]="job.description" required rows="5" maxlength="5000" placeholder="Describe the role and its impact..."></textarea>
+        </div>
+        <div class="field">
+          <label for="requirements">Requirements *</label>
+          <textarea id="requirements" name="requirements" [(ngModel)]="job.requirements" required rows="4" maxlength="3000" placeholder="Experience, qualifications and expectations..."></textarea>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="location">Location *</label>
+            <input id="location" name="location" [(ngModel)]="job.location" required placeholder="City, country or Remote">
+          </div>
+          <div class="field">
+            <label for="jobType">Employment type *</label>
+            <select id="jobType" name="jobType" [(ngModel)]="job.jobType" required>
+              <option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option><option>Remote</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="experience">Required experience (years)</label>
+            <input id="experience" name="experience" type="number" min="0" max="60" [(ngModel)]="job.requiredExperienceYears">
+          </div>
+          <div class="field">
+            <label for="minSalary">Minimum salary</label>
+            <input id="minSalary" name="minSalary" type="number" min="0" [(ngModel)]="job.minSalary">
+          </div>
+          <div class="field">
+            <label for="maxSalary">Maximum salary</label>
+            <input id="maxSalary" name="maxSalary" type="number" min="0" [(ngModel)]="job.maxSalary">
+          </div>
+        </div>
+
+        <fieldset class="skills-field">
+          <legend>Required skills</legend>
+          <p>Select the skills candidates should have. These are used by the matching engine.</p>
+          @if (loadingSkills) { <span class="muted">Loading skills...</span> }
+          <div class="skills-grid">
+            @for (skill of skills; track skill.skillId) {
+              <label class="skill-option" [class.selected]="selectedSkillIds.has(skill.skillId)">
+                <input type="checkbox" [checked]="selectedSkillIds.has(skill.skillId)" (change)="toggleSkill(skill.skillId)">
+                {{ skill.skillName }}
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <button class="submit-button" type="submit" [disabled]="loading || jobForm.invalid">
+          {{ loading ? 'Publishing...' : 'Publish job →' }}
+        </button>
+      </form>
+    }
+  </div>
+</main>
